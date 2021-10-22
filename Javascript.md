@@ -103,6 +103,18 @@ Non-primitive data structures are not defined by the programming language but ra
   an array stores data in memory for later use. Each array has a fixed number of cells decided on its creation, and each cell has a 
   corresponding numeric index used to select its data.
 
+  ```Javascript
+  const cars = ["Saab", "Volvo", "BMW"];
+
+  const cars = [];
+  cars[0]= "Saab";
+  cars[1]= "Volvo";
+  cars[2]= "BMW";
+
+  const cars = ["Saab", "Volvo", "BMW"];
+  let x = cars[0];    // x = "Saab"
+  ```
+
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/5163503745761280" width="600" height="150">
 
   _Advantages_
@@ -128,6 +140,20 @@ Non-primitive data structures are not defined by the programming language but ra
   Effective as a buffer when receiving frequent data; Convenient way to store order-sensitive data such as stored voicemails; Ensures the 
   oldest data is processed first
 
+   ```Javascript
+   var stack = [];
+   stack.push(2);       // stack is now [2]
+   stack.push(5);       // stack is now [2, 5]
+   var i = stack.pop(); // stack is now [2]
+   alert(i);            // displays 5
+
+   var queue = [];
+   queue.push(2);         // queue is now [2]
+   queue.push(5);         // queue is now [2, 5]
+   var i = queue.shift(); // queue is now [5]
+   alert(i);              // displays 2
+   ```
+
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/4608256413532160" width="600" height="300">
 
   _Advantages_
@@ -151,6 +177,27 @@ Non-primitive data structures are not defined by the programming language but ra
   This system allows efficient insertion and removal of items without the need for reorganization. Best used when data must be added and 
   removed in quick succession from unknown locations
 
+  ```Javascript
+  // User defined class node
+  class Node {
+    // constructor
+    constructor(element)
+    {
+      this.element = element;
+      this.next = null
+    }
+  }
+
+  // linkedlist class
+  class LinkedList {
+    constructor()
+    {
+      this.head = null;
+      this.size = 0;
+    }
+  }
+  ```
+
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/4536246505308160" width="600" height="250">
 
   _Advantages_
@@ -173,6 +220,16 @@ Non-primitive data structures are not defined by the programming language but ra
 
   Specialize in representing hierarchical structures; Able to store hierarchical data such as a file location; Binary search trees are 
   excellent for tasks needing searching or ordering of data.
+
+  ```Javascript
+  class TreeNode {
+    constructor(value) {
+      this.value = value;
+      this.descendants = [];
+      this.parent = null
+    }
+  }
+  ```
 
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/4860454879887360" width="600" height="450">
 
@@ -204,6 +261,16 @@ Non-primitive data structures are not defined by the programming language but ra
   Graphs are a relation-based data structure helpful for storing web-like relationships. Mainly used for Network representations
   and Modeling social networks, such as Facebook.
 
+   ```Javascript
+   class Graph {
+     constructor(edgeDirection = Graph.DIRECTED) {
+       this.nodes = new Map();
+       this.edgeDirection = edgeDirection;
+     }
+     // ...
+   }
+   ```
+
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/4912691077447680" width="600" height="450">
 
   _Advantages_
@@ -222,7 +289,17 @@ Non-primitive data structures are not defined by the programming language but ra
 * **Hashtable / map**
 
   Complex data structure capable of storing large amounts of information and retrieving specific elements efficiently. Useful in 
-  circumstances like Database storage and Address lookups by name
+  circumstances like Database storage and Address lookups by name.
+
+  ```Javascript
+  var map = {};
+  // add a item
+  map[key1] = value1;
+  // or remove it
+  delete map[key1];
+  // or determine whether a key exists
+  key1 in map;
+  ```
 
   <img src = "https://www.educative.io/api/page/6094484883374080/image/download/6745911163092992" width="600" height="200">
 
