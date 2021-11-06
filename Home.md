@@ -1,8 +1,9 @@
-Welcome to the journal-entries-Yongcheng-Li wiki!
-# Python
+# Welcome to the journal-entries-Yongcheng-Li wiki!
 
-# [Javascript](https://github.com/CS2613-FA2021/journal-entries-Yongcheng-Li/wiki/Javascript) 
+## Python
 
-# [Racket](https://github.com/CS2613-FA2021/journal-entries-Yongcheng-Li/wiki/Racket)
+## [Javascript](https://github.com/CS2613-FA2021/journal-entries-Yongcheng-Li/wiki/Javascript) 
 
-# Matlab
+## [Racket](https://github.com/CS2613-FA2021/journal-entries-Yongcheng-Li/wiki/Racket)
+
+## Matlab
