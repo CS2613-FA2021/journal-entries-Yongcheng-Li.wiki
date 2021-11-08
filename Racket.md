@@ -245,4 +245,11 @@ Racket includes a rich set of libraries, covering the full range from web server
 
 # _**3. Supported Paradigms**_
 Racket supports multiple paradigms: functional programming, object-oriented programming, Functional Reactive Programming (FRP) and Language Oriented Programming with powerful macros and parsing libraries.
-- Functional programing paradigm
+## Functional programing paradigm
+
+## Object
+In the context of the class system, an object is a collection of bindings for fields that are instantiated according to a class description.
+
+The class system allows a program to define a new class (a derived class) in terms of an existing class (the superclass) using inheritance, overriding, and augmenting:
+
+A class can implement any number of interfaces. A derived class automatically implements any interface that its superclass implements. An interface is a collection of method names to be implemented by a class, combined with a derivation requirement.
