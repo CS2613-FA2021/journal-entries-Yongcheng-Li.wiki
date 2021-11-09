@@ -336,11 +336,49 @@ LOP offers a similar oppor­tu­nity: to raise our expec­ta­tions for what pro
 
 
 # _**4. Under-the-hood**_
+## Function definition
+For example in function definitions, Under the hood a function definition is really the same as a non-function definition, and a function name does not have to be used in a function call. A function is just another kind of value, though the printed form is necessarily less complete than the printed form of a number or string.
+```Racket
+(define pie 3)             ; defines pie to be 3
+(define (piece str)        ; defines piece as a function
+  (substring str 0 pie))   ;  of one argument
+
+> piece
+#<procedure:piece>
+> substring
+#<procedure:substring>
+```
+
+## #lang 
+Another example would be the #lang line
+- Every Racket source file begins with a #lang line. (#lang is pronounced hash-lang.)
+- The #lang line spec­i­fies what language should be used to inter­pret the source code in the file.
+- There can be only one #lang line per source file. It’s always the first line of code (though it can be preceded by white­space or comments).
+- Most often, the simple #lang name nota­tion is used to invoke a language, for instance: 
+```Racket
+#lang br
+#lang br/quicklang
+#lang racket/base
+#lang pollen/pre
+#lang datalog
+#lang scribble/manual
+```
+Under the hood, the #lang line works by discov­ering the reader for the language, which is a Racket func­tion. Racket passes all the source code after the #lang line to the reader func­tion, which returns code describing a module. Racket then replaces the source code with this new module code, and eval­u­a­tion continues from there.
+
+
+In fact, every Racket source file consists of a single module expres­sion at the top level. This is why in Racket lingo, a source file is also known as a module.
+
+Thus, even though the #lang line is highly idiomatic, it’s not tech­ni­cally required. In a Racket source file, you can always use a module expres­sion instead of a #lang line. In prac­tice, there’s no reason to do this, but we can use this to demys­tify what’s happening.
+
+These two programs are the same, and will both print 42:
+```Racket
+#lang racket/base
+(* 6 7)
+(module mod-name racket/base
+  (* 6 7))
+```
+
+## Making DSLs
+Language-oriented program­ming (aka LOP) is the idea of solving a program­ming problem by making a new program­ming language, and then writing a program with the new language. Often, these “little languages” are known as domain-specific languages or DSLs. Imple­menting a DSL in Racket is faster, cheaper, and easier than the alter­na­tives.
+
 Under the hood, every DSL in Racket is actu­ally a source-to-source compiler that converts the nota­tion and seman­tics of the DSL into the equiv­a­lent Racket program. For this reason, a Racket DSL isn’t going to run as fast as one written in hand-carved C. But it also makes all of Racket’s tooling and libraries acces­sible in every Racket DSL. So what you lose in perfor­mance, you get back many times over in conve­nience. And when DSLs are conve­nient and cheap, they become a real­istic option for a much wider range of prob­lems.
-
-Because Racket DSLs compile to Racket, a language-oriented programmer using Racket needs to write some syntax trans­formers that convert the DSL nota­tion into native Racket. These syntax trans­formers are known as macros. Indeed, macros can be char­ac­ter­ized as exten­sions to the Racket compiler.
-
-Racket’s macro system is vast, elegant, and unde­ni­ably its crown jewel. But a lot of this book is about the joy of Racket macros.
-
-- Racket has a special­ized data struc­ture called a syntax object that is the medium of exchange among macros. Unlike a string, which can only contain raw code, a Racket syntax object pack­ages the code in a way that preserves its hier­achical struc­ture, plus meta­data like lexical context and source loca­tions, and arbi­trary fields called syntax prop­er­ties. This meta­data stays attached to the code during its various trans­for­ma­tions. [Details](https://beautifulracket.com/explainer/syntax-objects.html)
-- Racket macros are hygienic, which means that by default, the code produced by a macro retains the lexical context from where the macro was defined. In prac­tice, this elim­i­nates a huge amount of the house­keeping that would ordi­narily be required to make DSLs work. [Details](https://beautifulracket.com/explainer/hygiene.html)
