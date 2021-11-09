@@ -224,7 +224,7 @@ x: undefined;
 ```
 
 ## Racket libraries
-A library is module declaration for use by multiple programs. Racket further groups libraries into collections. Typically, collections are added via packages (see Package Management in Racket); the package manager works outside of the Racket core, but it configures the core run-time system through collection links files.
+A library is module declaration for use by multiple programs. Racket further groups libraries into collections. Typically, collections are added via packages (see [Package Management in Racket](https://docs.racket-lang.org/pkg/index.html)); the package manager works outside of the Racket core, but it configures the core run-time system through collection links files.
 
 Libraries in collections are referenced through lib paths (see require) or symbolic shorthands. For example, the following module uses the "getinfo.rkt" library module from the "setup" collection, and the "cards.rkt" library module from the "games" collection’s "cards" subcollection:
 
@@ -238,6 +238,13 @@ Libraries in collections are referenced through lib paths (see require) or symbo
 (require racket/date)
 (printf "Today is ~s\n"
         (date->string (seconds->date (current-seconds))))
+```
+E.g. the one we used for Q1, this would print a black square.
+```Racket
+#lang slideshow
+(define (square n)
+  (filled-rectangle n n))
+(square 50)
 ```
 Racket includes a rich set of libraries, covering the full range from web server apps to mathematics and scientific simulation software. In Racket, programmers define their own loops with powerful macros. Indeed, these macros are so powerful that programmers make entire domain-specific languages as libraries.
 
