@@ -124,8 +124,6 @@ Characters range over Unicode scalar values, which includes characters whose val
 # _**2. Data Structures and Libraries**_
 The Racket language provides a variety of ready-to-use data structures and containers, however each such container has advantages and disadvantages when it comes to performance. Racket’s data struc­tures have distinct char­ac­ter­is­tics that often recom­mend one over another for a partic­ular job:
 
-<img src = "https://beautifulracket.com/explainer/data-structures.html#a_2sf74" width="600" height="500">
-
 ### Pairs and Lists
 A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs.
 Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a ' at the beginning and a . between the elements.
@@ -246,10 +244,103 @@ Racket includes a rich set of libraries, covering the full range from web server
 # _**3. Supported Paradigms**_
 Racket supports multiple paradigms: functional programming, object-oriented programming, Functional Reactive Programming (FRP) and Language Oriented Programming with powerful macros and parsing libraries.
 ## Functional programing paradigm
+Functional programming is a programming paradigm in which we try to bind everything in pure mathematical functions style. It is a declarative type of programming style.
 
-## Object
-In the context of the class system, an object is a collection of bindings for fields that are instantiated according to a class description.
+_Concepts of functional programming:_ 
+- Pure functions
+- Recursion
+- Referential transparency
+- Functions are First-Class and can be Higher-Order
+- Variables are Immutable
 
-The class system allows a program to define a new class (a derived class) in terms of an existing class (the superclass) using inheritance, overriding, and augmenting:
+e.g. function to calculate the length of a list use recursion
+```Racket
+(define (my-length lst)
+  ; local function iter:
+  (define (iter lst len)
+    (cond
+     [(empty? lst) len]
+     [else (iter (rest lst) (+ len 1))]))
+  ; body of my-length calls iter:
+  (iter lst 0))
+```
 
-A class can implement any number of interfaces. A derived class automatically implements any interface that its superclass implements. An interface is a collection of method names to be implemented by a class, combined with a derivation requirement.
+**Advantages:**
+- Pure functions are easier to understand because they don’t change any states and depend only on the input given to them. 
+- The ability of functional programming languages to treat functions as values and pass them to functions as parameters make the code more readable and easily understandable.
+- Testing and debugging is easier. 
+- It adopts lazy evaluation which avoids repeated evaluation because the value is evaluated and stored only when it is needed.
+
+**Disadvantages:**
+- Sometimes writing pure functions can reduce the readability of code.
+- Writing programs in recursive style instead of using loops can be intimidating.
+- Writing pure functions are easy but combining them with the rest of the application and I/O operations is a difficult task.
+- Immutable values and recursion can lead to decrease in performance.
+
+## Object-oriented programming paradigm
+Typed Racket provides support for object-oriented programming with the classes and objects provided by the racket/class library.
+
+Racket’s GUI framework is like that of many object-oriented languages. It provides a number of useful base classes with which programmers can create simple GUI programs, but for even moderately interesting interfaces, a programmer must derive a new class from one (or several) of these base classes in order to implement the desired behavior.
+
+Here is a careful deconstruction of this class instantiation used in Functional GUIs:
+```Racket
+(define a-world
+  (new world%
+       [state0 10]
+       [to-draw render]
+       [width 220]
+       [height 220]
+       [on-mouse less1]
+       [on-key less1]))
+
+> (send a-world start)
+... see screenshot ...
+
+> (get-field width a-world)
+220
+> (set-field! width a-world 440)
+> (get-field width a-world)
+440
+```
+<img src = "https://felleisen.org/matthias/Class/programming-with-class/screenshot.png" width="300" height="300">
+
+## Functional reactive programming 
+Functional reactive programming (FRP) is the combination of functional and reactive paradigms. In other words, it is reacting to data streams using the functional paradigm. FRP is not a utility or a library — it changes the way you architect your applications and the way you think about your applications.
+
+e.g. Synchronization [Document source](https://github.com/zyrolasting/kinda-ferpy/tree/master/scribblings/kinda-ferpy.scrbl)
+
+Every cell that depends on asynchronous I/O should assume that the value won’t be immediately available.
+```Racket
+(define %content-modifier
+  (stateful-cell
+   (define reader (%file-content-read))
+   (λ ()
+     (define content (reader))
+     (string-append "Got from file: " content))))
+```
+%content-modifier depends on %file-content-read, but does not block waiting for the file’s contents. Once something finally applies the procedure that waits for values, then it will get the latest content.
+
+## Language-oriented program­ming
+Language-oriented program­ming (LOP) is really an inter­face-design tech­nique. It’s unbeat­able for tasks that demand minimum nota­tion while preserving maximum preci­sion. Racket is ideal for LOP because of its macro system. Macros are indis­pens­able for making languages because they make compiler-style code trans­for­ma­tions easy. Racket’s macro system is better than any other.
+
+For instance, Racket has an elab­o­rate web-appli­ca­tion library. But it’s also possible to spin up a simple web server quickly with the web-server/insta language:
+```Racket
+#lang web-server/insta
+(define (start request)
+  (response/xexpr
+   '(html (body "Hello LOP World"))))
+```
+LOP offers a similar oppor­tu­nity: to raise our expec­ta­tions for what program­ming languages can do for us. Languages are not black boxes. They are inter­faces that we can design. In so doing, we open up new possi­bil­i­ties for what we can accom­plish with programs.
+
+
+
+
+# _**4. Under-the-hood**_
+Under the hood, every DSL in Racket is actu­ally a source-to-source compiler that converts the nota­tion and seman­tics of the DSL into the equiv­a­lent Racket program. For this reason, a Racket DSL isn’t going to run as fast as one written in hand-carved C. But it also makes all of Racket’s tooling and libraries acces­sible in every Racket DSL. So what you lose in perfor­mance, you get back many times over in conve­nience. And when DSLs are conve­nient and cheap, they become a real­istic option for a much wider range of prob­lems.
+
+Because Racket DSLs compile to Racket, a language-oriented programmer using Racket needs to write some syntax trans­formers that convert the DSL nota­tion into native Racket. These syntax trans­formers are known as macros. Indeed, macros can be char­ac­ter­ized as exten­sions to the Racket compiler.
+
+Racket’s macro system is vast, elegant, and unde­ni­ably its crown jewel. But a lot of this book is about the joy of Racket macros.
+
+- Racket has a special­ized data struc­ture called a syntax object that is the medium of exchange among macros. Unlike a string, which can only contain raw code, a Racket syntax object pack­ages the code in a way that preserves its hier­achical struc­ture, plus meta­data like lexical context and source loca­tions, and arbi­trary fields called syntax prop­er­ties. This meta­data stays attached to the code during its various trans­for­ma­tions. [Details](https://beautifulracket.com/explainer/syntax-objects.html)
+- Racket macros are hygienic, which means that by default, the code produced by a macro retains the lexical context from where the macro was defined. In prac­tice, this elim­i­nates a huge amount of the house­keeping that would ordi­narily be required to make DSLs work. [Details](https://beautifulracket.com/explainer/hygiene.html)
