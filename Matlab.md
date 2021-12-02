@@ -417,4 +417,22 @@ can take advantage of SSE instructions and streaming instructions, since we oper
 
 So, matlab 'vectorization' is not equivalent to using CPU vector instructions. It is just a word used to signify the lack of a loop implemented in MATLAB.
 
-## 
+## Digression
+Under the hood, Matlab stores all matrices as long vectors. When you ask for specific entries, it converts the (row,column) notation to a vector index and grabs that. That's why it's so easy to change the dimensions of vectors, as we'll see below. It's also the reason that we can extract values from a matrix two ways: using subscripts (row,column) and linear indices.
+
+For example, say we want to list the elements of the array in sequence:
+```Matlab
+A(1), A(2), A(3), A(4)
+ans =
+     1
+
+ans =
+     2
+
+ans =
+     5
+
+ans =
+    18
+```
+Matlab stores entries in what's called "column major" order. That is, when numbering indices, it goes down the first column, then the second column, then the third, etc., continuing to count. This is why we need to know the size of a matrix before we can convert subscripts to indices.
